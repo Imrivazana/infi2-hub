@@ -17,8 +17,10 @@ if (!shouldRun) {
 
 const candidates = [env.POSTGRES_URL_NON_POOLING, env.DATABASE_URL_DIRECT, env.DATABASE_URL, env.POSTGRES_URL].filter(Boolean);
 if (!candidates.length) {
-  console.error("[migrate] no database URL (POSTGRES_URL_NON_POOLING / DATABASE_URL / POSTGRES_URL)");
-  process.exit(1);
+  // First deploy, before the database is connected: build the app anyway.
+  // /api/health reports "database: not configured" until it is.
+  console.warn("[migrate] skipped: no database URL yet (connect Supabase, then redeploy)");
+  process.exit(0);
 }
 
 function conn(raw) {

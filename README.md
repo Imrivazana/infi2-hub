@@ -56,7 +56,7 @@ See `.env.example`. On Vercel:
 | Variable | Where it comes from | Environments |
 | --- | --- | --- |
 | `POSTGRES_URL`, `POSTGRES_URL_NON_POOLING` (+ others) | Supabase integration (Vercel Marketplace) | all |
-| `BETTER_AUTH_SECRET` | random, `openssl rand -base64 32` | Production, Preview (separate values) |
+| `BETTER_AUTH_SECRET` | optional. Without it, a key is derived (HKDF) from the Supabase integration's secret | Production, Preview |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Cloud > Google Auth Platform > Clients | Production |
 | `ALLOWED_EMAILS` | your Google account(s), comma-separated | all |
 | `BETTER_AUTH_URL` | optional; production derives it from `VERCEL_PROJECT_PRODUCTION_URL` | Production |

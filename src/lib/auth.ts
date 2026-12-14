@@ -1,4 +1,5 @@
 import "server-only";
+import { hkdfSync } from "node:crypto";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
@@ -17,10 +18,22 @@ function baseURL(): string {
   return "http://localhost:3000";
 }
 
+// BETTER_AUTH_SECRET if set. Otherwise a key derived (HKDF-SHA256) from a secret the
+// Supabase integration already provides, so there is no extra secret to create by
+// hand. Rotating that Supabase secret signs you out and asks you to reconnect the
+// calendar once; set BETTER_AUTH_SECRET explicitly to decouple them.
+function authSecret(): string | undefined {
+  const env = process.env;
+  if (env.BETTER_AUTH_SECRET) return env.BETTER_AUTH_SECRET;
+  const master = env.SUPABASE_JWT_SECRET ?? env.SUPABASE_SECRET_KEY ?? env.SUPABASE_SERVICE_ROLE_KEY ?? env.POSTGRES_PASSWORD;
+  if (!master) return undefined;
+  return Buffer.from(hkdfSync("sha256", master, "infi2-hub", "better-auth-secret", 32)).toString("base64");
+}
+
 export const auth = betterAuth({
   appName: "אינפי 2",
   baseURL: baseURL(),
-  secret: process.env.BETTER_AUTH_SECRET,
+  secret: authSecret(),
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {
