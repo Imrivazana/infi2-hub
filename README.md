@@ -18,10 +18,22 @@ Single user. Sign-in is with Google, and only the emails in `ALLOWED_EMAILS` can
 
 ## How it fits together
 
+Seven screens behind sign-in, with a sidebar on laptops and a bottom bar on phones:
+
+| Screen | What it's for |
+| --- | --- |
+| היום (`/`) | Dashboard: the next step with a start-session button, days to the exam, hours this week, units practiced, reviews due, daily study minutes drawn as a Riemann sum, today's shift and day type, this week's tasks, the units × missions grid |
+| סשן לימוד (`/session`) | Study session: unit and mission, a timer with pause and a target length, the mission's steps, the next Regev sitting and page, notes, and a wrap-up that logs the time and writes the next step |
+| יחידות (`/units`, `/units/[n]`) | Progress per unit and mission; each unit's steps, sittings, key questions and notes |
+| חזרה (`/review`) | Key questions due today (spaced 1, 3, 7, 14, 30 days) and theorem cards |
+| בחינות (`/exams`) | Past exams with scores, exam dates, allowed material |
+| תוכנית (`/plan`) | The 11-week plan, hours per week, pace against the plan, the 10/1 checkpoint |
+| משאבים (`/resources`) | Course links, recording lists, the local course folder |
+
 ```
 src/
   app/
-    page.tsx               signed-in hub (redirects to /signin otherwise)
+    (app)/                 signed-in screens; layout.tsx checks the session
     signin/                Google sign-in
     api/auth/[...all]      Better Auth
     api/state              GET / PUT the study state (optimistic versioning)
@@ -29,21 +41,17 @@ src/
     api/export             download a backup (same format as the import)
     api/calendar           today's shift events only, from the primary calendar
     api/health             liveness + database check
-    manifest.ts            PWA manifest
-  hub/
-    markup.ts, hub.css     the hub's HTML and styles (ported from the claude.ai version)
-    engine.js              renders and updates the hub from the state
-    HubApp.tsx             mounts the engine and wires sync, calendar and import
+  views/                   one component per screen
+  components/              ui.tsx (buttons, panels, dialogs), shell/, charts/, hub/
   content/course.ts        course content: links, missions, units, weeks, sittings, theorems
-  lib/
-    sync.ts, merge.ts      client sync with three-way merge on conflicts
-    shifts.ts              day type from shift events
-    auth.ts, session.ts    Better Auth config and the "current user" helper
-    state.ts, state-repo.ts  state validation and storage
+  lib/hub/                 types, selectors, reducer (every state change), store (React context + sync)
+  lib/                     sync.ts + merge.ts (three-way merge), shifts.ts, auth.ts, session.ts, state.ts
   db/                      Drizzle schema and connection
 drizzle/                   SQL migrations
 scripts/                   migrate.mjs (runs before production builds), import-progress.ts
 ```
+
+Every change to the study state is an action in `lib/hub/reducer.ts`, so the rules (timer pause and resume, the next-step handoff, spaced review) are unit-tested without a browser.
 
 **Sync.** The state is one JSON document per user with a version number. Each save sends the version it was based on. If another device saved in the meantime, the server answers 409 with its copy, the client merges the two three-way (`lib/merge.ts`), and saves again. Edits to different things on two devices are both kept. If the same field was changed on both, the device saving now wins.
 

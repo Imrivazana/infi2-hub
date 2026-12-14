@@ -11,10 +11,11 @@ export async function POST(req: Request) {
   if (!user) return unauthorized();
   const text = await req.text();
   if (text.length > MAX_STATE_BYTES) return json({ error: "too large" }, 413);
+  let state;
   try {
-    const state = stateFromImport(JSON.parse(text));
-    return json(await replaceState(user, state));
+    state = stateFromImport(JSON.parse(text));
   } catch {
     return json({ error: "not a valid progress file" }, 400);
   }
+  return json(await replaceState(user, state));
 }

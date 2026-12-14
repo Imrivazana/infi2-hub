@@ -1,15 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/heebo/400.css";
-import "@fontsource/heebo/500.css";
-import "@fontsource/heebo/700.css";
-import "@fontsource/frank-ruhl-libre/500.css";
-import "@fontsource/frank-ruhl-libre/700.css";
-import "@fontsource/frank-ruhl-libre/900.css";
-import "@/hub/hub.css";
+import "@fontsource-variable/rubik";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "אינפי 2 · מרכז הקורס",
+  title: { default: "אינפי 2", template: "%s · אינפי 2" },
   description: "מרכז הלמידה לחשבון אינפיניטסימלי 2 (20475)",
   applicationName: "אינפי 2",
   robots: { index: false, follow: false },
@@ -20,15 +14,21 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0e18" },
+    { media: "(prefers-color-scheme: light)", color: "#eef1f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#090d1a" },
   ],
 };
 
+// Sets the theme before first paint: a saved choice, otherwise the system setting.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="he" dir="rtl">
-      <body>{children}</body>
+    <html lang="he" dir="rtl" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="bg-bg text-ink antialiased">{children}</body>
     </html>
   );
 }

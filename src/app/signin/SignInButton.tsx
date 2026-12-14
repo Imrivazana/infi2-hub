@@ -8,7 +8,7 @@ export default function SignInButton() {
   return (
     <button
       type="button"
-      className="btn solid w-full"
+      className="h-12 w-full rounded-[12px] bg-accent text-[16px] font-semibold text-accent-ink transition-[filter] hover:brightness-110 disabled:opacity-60"
       disabled={busy}
       onClick={async () => {
         setBusy(true);

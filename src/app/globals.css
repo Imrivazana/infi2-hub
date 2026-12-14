@@ -1,21 +1,120 @@
-/* Tailwind without preflight: the hub's own stylesheet (hub.css) defines the base
-   look, and preflight's resets would change its lists, margins and headings. */
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
-
+@import "tailwindcss";
 @source "../";
 
-.linkbtn {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  color: var(--blue);
-  text-decoration: underline;
-  cursor: pointer;
+/* Infi 2 hub · design tokens
+   Bold study dashboard: ultramarine for "do this", signal yellow only while a
+   session runs, red only for the exam. Light and dark are both chosen, not flipped. */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #eef1f8;
+  --surface: #ffffff;
+  --surface-2: #e6eaf4;
+  --line: #d8ddea;
+  --ink: #0f1428;
+  --muted: #586079;
+  --accent: #2433e0;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2e5ff;
+  --accent-mid: #8f99f6;
+  --hero: #2433e0;
+  --hero-ink: #ffffff;
+  --hero-muted: #c9ceff;
+  --signal: #ffc83d;
+  --signal-ink: #1d1600;
+  --danger: #d0261f;
+  --danger-soft: #fde6e4;
+  --ok: #0f7a3a;
+  --ok-soft: #dff4e7;
+  --warn: #8f5b00;
+  --warn-soft: #fff1cf;
+  --grid: #e3e7f1;
+  --axis: #b9c0d3;
 }
-.linkbtn:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent);
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #090d1a;
+  --surface: #11172a;
+  --surface-2: #1a2139;
+  --line: #252d4a;
+  --ink: #edf0fa;
+  --muted: #98a1bd;
+  --accent: #7480ff;
+  --accent-ink: #0a0e1c;
+  --accent-soft: #1d2452;
+  --accent-mid: #3c47a8;
+  --hero: #2531d0;
+  --hero-ink: #ffffff;
+  --hero-muted: #c3c9ff;
+  --signal: #ffd25e;
+  --signal-ink: #1d1600;
+  --danger: #ff6a5f;
+  --danger-soft: #3a1517;
+  --ok: #4cc777;
+  --ok-soft: #12301f;
+  --warn: #f4c25b;
+  --warn-soft: #33270b;
+  --grid: #1d2440;
+  --axis: #3a4366;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-mid: var(--accent-mid);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-muted: var(--hero-muted);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: "Rubik Variable", "Rubik", system-ui, sans-serif;
+  --radius-card: 14px;
+  --radius-hero: 22px;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100dvh;
+}
+::selection {
+  background: var(--accent-soft);
+}
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
   outline-offset: 2px;
+  border-radius: 6px;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

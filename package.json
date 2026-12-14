@@ -16,10 +16,10 @@
     "import-progress": "tsx scripts/import-progress.ts"
   },
   "dependencies": {
-    "@fontsource/frank-ruhl-libre": "^5.3.1",
-    "@fontsource/heebo": "^5.3.1",
+    "@fontsource-variable/rubik": "^5.3.1",
     "better-auth": "^1.7.30",
     "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.91.0",
     "next": "16.5.1",
     "postgres": "^4.3.0",
     "react": "19.3.1",
