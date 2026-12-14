@@ -12,7 +12,7 @@ Single user. Sign-in is with Google, and only the emails in `ALLOWED_EMAILS` can
 | Styling | The hub's own stylesheet (`src/hub/hub.css`) plus Tailwind v4 utilities, without preflight |
 | Auth | Better Auth with Google OAuth (offline access, `calendar.readonly`). OAuth tokens are encrypted at rest |
 | Database | Postgres on Supabase, via Drizzle ORM and postgres.js. RLS is on for every table, with no policies, so Supabase's public API can't read them |
-| Hosting | Vercel Hobby, region `fra1` (next to Supabase Frankfurt) |
+| Hosting | Vercel Hobby, functions in `iad1` (Washington, D.C.), next to the Supabase database, so each request makes its several database round trips locally |
 | Offline | Web app manifest and a small service worker. Progress made offline stays in localStorage and syncs when back online |
 | Tests | Vitest (unit) and Playwright (e2e, desktop and phone) in GitHub Actions |
 
